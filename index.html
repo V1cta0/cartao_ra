@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Victor Hugo Dos Santos - 17/12/2026 - Turma CSTADS126N2 (2/2026) -->
+<!-- Atividade: Meu Cartão Profissional em Realidade Aumentada (MindAR + A-Frame) -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartão Profissional em RA - Victor Hugo</title>
+
+  <!-- A-Frame e MindAR (versões fixas) -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- telas de apoio: o MindAR mostra/esconde sozinho (classe "hidden") -->
+  <div id="loading" class="overlay">
+    <p>Carregando a experiência de RA...</p>
+  </div>
+
+  <div id="scanning" class="overlay overlay-scan hidden">
+    <p>Aponte a câmera para o cartão</p>
+    <div class="scan-frame"></div>
+  </div>
+
+  <!-- status usado nos testes de tracking -->
+  <div id="status" class="status">Procurando o cartão...</div>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./assets/targets/targets.mind; maxTrack: 1; uiLoading: #loading; uiScanning: #scanning; uiError: no"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <!-- imagens dos blocos de informação (geradas em PNG para os acentos ficarem certos) -->
+    <a-assets>
+      <img id="header"   src="assets/images/header.png" />
+      <img id="sobre"    src="assets/images/sobre.png" />
+      <img id="skills"   src="assets/images/skills.png" />
+      <img id="proj1"    src="assets/images/proj1.png" />
+      <img id="proj2"    src="assets/images/proj2.png" />
+      <img id="proj3"    src="assets/images/proj3.png" />
+      <img id="proj4"    src="assets/images/proj4.png" />
+      <img id="formacao" src="assets/images/formacao.png" />
+      <img id="contato"  src="assets/images/contato.png" />
+    </a-assets>
+
+    <!-- a câmera também serve de "cursor": o toque na tela vira clique nos elementos .clickable -->
+    <a-camera position="0 0 0" look-controls="enabled: false"
+      cursor="fuse: false; rayOrigin: mouse"
+      raycaster="far: 10000; objects: .clickable"></a-camera>
+
+    <!-- tudo aqui dentro acompanha o cartão (target 0 do arquivo .mind).
+         Unidades: o cartão tem largura 1 e altura ~0.57, centro em (0,0,0) -->
+    <a-entity id="alvo" mindar-image-target="targetIndex: 0">
+
+      <!-- Bloco 1: nome e área (flutua suave no eixo Y) -->
+      <a-image class="bloco" src="#header" width="1" height="0.19"
+        position="0 0.70 0.02"
+        animation="property: position; from: 0 0.70 0.02; to: 0 0.73 0.04; dur: 1500; dir: alternate; loop: true; easing: easeInOutSine"></a-image>
+
+      <!-- Bloco 2: sobre mim -->
+      <a-image class="bloco" src="#sobre" width="1" height="0.28"
+        position="0 0.44 0.02"></a-image>
+
+      <!-- Bloco 3: habilidades (inclinado 12 graus no eixo X = Rotation) -->
+      <a-image class="bloco" src="#skills" width="1" height="0.294"
+        position="0 -0.46 0.03" rotation="-12 0 0"></a-image>
+
+      <!-- Bloco 4: projetos (toque para trocar) -->
+      <a-image class="bloco clickable" src="#proj1" width="1" height="0.272"
+        position="0 -0.78 0.05" rotation="-12 0 0"
+        alternar-imagem="lista: #proj1,#proj2,#proj3,#proj4; alturas: 0.272,0.32,0.32,0.32"></a-image>
+
+      <!-- Bloco 5: formação / contato (toque para alternar) -->
+      <a-image class="bloco clickable" src="#formacao" width="1" height="0.272"
+        position="0 -1.08 0.07" rotation="-12 0 0"
+        alternar-imagem="lista: #formacao,#contato; alturas: 0.272,0.272"></a-image>
+
+      <!-- Enfeite 3D: gema girando ao lado do cartão (Rotation + Scale + Position) -->
+      <a-octahedron id="gema" position="0.62 0 0.12" radius="0.08"
+        color="#22d3ee" material="wireframe: true"
+        animation="property: rotation; to: 0 360 0; dur: 5000; easing: linear; loop: true"></a-octahedron>
+      <a-octahedron position="-0.62 0 0.12" radius="0.05"
+        color="#fb923c" material="wireframe: true"
+        animation="property: rotation; to: 360 0 0; dur: 4000; easing: linear; loop: true"></a-octahedron>
+
+    </a-entity>
+  </a-scene>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

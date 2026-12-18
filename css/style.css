@@ -1,0 +1,72 @@
+/* Victor Hugo Dos Santos - 17/12/2026 - Turma CSTADS126N2 (2/2026) */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Roboto, Arial, sans-serif;
+  background: #091830;
+}
+
+/* o MindAR coloca/tira esta classe nas telas de apoio */
+.hidden {
+  display: none !important;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 24, 48, 0.92);
+  color: #f0f6fc;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* tela "aponte para o cartão": fundo transparente para ver a câmera */
+.overlay-scan {
+  background: transparent;
+  pointer-events: none;
+}
+
+.overlay-scan p {
+  background: rgba(9, 24, 48, 0.8);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 2px solid #22d3ee;
+}
+
+.scan-frame {
+  width: 70vw;
+  max-width: 340px;
+  aspect-ratio: 1.75;
+  margin-top: 1rem;
+  border: 3px dashed #fb923c;
+  border-radius: 16px;
+}
+
+/* indicador usado no registro dos testes de tracking */
+.status {
+  position: fixed;
+  top: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(9, 24, 48, 0.85);
+  border: 2px solid #fb923c;
+  color: #f0f6fc;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.status.found {
+  border-color: #22d3ee;
+}
